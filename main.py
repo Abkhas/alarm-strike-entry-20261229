@@ -42,6 +42,14 @@ Why it fits the brief, criterion by criterion:
    as revenge.
 
 124 characters, inside the 1-to-280 gate, on one line.
+
+Gate-0 revision, after running the entry and re-reading the
+check: the wording stays untouched, because every beat earns
+its place, but the validator now also guards the insult and
+its superlative as a pair. "Needy" must appear exactly once,
+as the owner's accusation, and "neediest" exactly once, as
+the clock's verdict; if a future edit softens either word,
+the joke's mechanism is gone and the build should say so.
 """
 
 import os
@@ -116,6 +124,19 @@ def validate_alarm_excuse(excuse: str) -> str:
             f"excuse lost or reordered the beat: {beat!r}"
         )
         position = found_at
+    # The insult and the verdict are a pair: "needy" is the
+    # owner's word, "neediest" is the clock handing it back.
+    # Each must appear exactly once, accusation before verdict,
+    # or the superlative has nothing to turn around.
+    assert excuse.count("needy,") == 1, (
+        "the owner's insult 'needy' must appear exactly once"
+    )
+    assert excuse.count("neediest") == 1, (
+        "the clock's verdict 'neediest' must appear once"
+    )
+    assert excuse.find("needy,") < excuse.find("neediest"), (
+        "insult must land before the superlative verdict"
+    )
     return excuse
 
 
